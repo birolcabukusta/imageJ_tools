@@ -4,6 +4,7 @@
 
 
 // Open directory
+setBackgroundColor(0,0,0);
 #@ File (label = "Output directory", style = "directory") output
 waitForUser("Draw boundries","Done?");
 
