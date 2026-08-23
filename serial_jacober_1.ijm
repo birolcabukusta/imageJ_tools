@@ -1,18 +1,30 @@
 // Perform Jacob analysis in a selected directory
 // Make sure to choose the right channels to perform the analysis.
-// Current code chooses C1 and C2
+// Current code chooses C1 and C3
 
 #@ File (label = "Output directory", style = "directory") path
 
+
+
 list = getFileList(path);
-for (i = 0; i < 500; i++) {
+for (i = 0; i < lengthOf(list); i++) {
     open(path +'/' + list[i]);
     imageName = getTitle();
     run("Split Channels");
     img1 = "C1-"+imageName;
-    img2 = "C2-"+imageName;
-    //img3 = "C3-"+imageName;
-
+    img2 = "C3-"+imageName;
+    img3 = "C2-"+imageName;
+    selectWindow(img3);
+    close();
+    
+    selectWindow(img1);
+    run("Grays");
+    run("Enhance Contrast", "saturated=0.35");
+    
+    selectWindow(img2);
+    run("Grays");
+    run("Enhance Contrast", "saturated=0.35");
+    
     
     run("JACoP ");
 
